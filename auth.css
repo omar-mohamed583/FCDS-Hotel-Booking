@@ -1,0 +1,34 @@
+/* Login + Register (Member 5). Loaded after style.css. */
+.auth-page { padding: 56px 24px 80px; background: var(--section-background); }
+.auth-box { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 1040px); margin: 0 auto; overflow: hidden; border: 1px solid var(--border-color); border-radius: 20px; background: var(--card-background); box-shadow: var(--shadow-soft); }
+.auth-photo { display: flex; align-items: flex-end; min-height: 520px; padding: 40px; color: #fff; background-color: #23466d; background-size: cover; background-position: center; }
+.auth-photo p { font-size: 28px; font-weight: 800; line-height: 1.3; }
+.auth-panel { padding: 48px; }
+.auth-panel h1 { font-size: 30px; letter-spacing: -.8px; }
+.auth-sub { margin: 8px 0 26px; color: var(--secondary-text); font-size: 14px; }
+.auth-panel .form-group { margin-bottom: 8px; }
+.auth-panel .field-error { display: block; font-size: 12px; }
+.auth-panel .input-wrap input { font-size: 14px; }
+.input-wrap.invalid { border-color: #d9534f; }
+.show-pass { border: 0; background: transparent; color: var(--secondary-text); font-size: 12px; font-weight: 700; }
+.check { display: flex; gap: 8px; align-items: center; margin: 4px 0; font-size: 13px; }
+.form-message.is-error { color: #d9534f; }
+.auth-alt { margin-top: 20px; text-align: center; color: var(--secondary-text); font-size: 14px; }
+.auth-alt a { color: var(--text-color); font-weight: 700; text-decoration: underline; }
+
+.nav-mobile-only { display: none; }
+@media (max-width: 800px) {
+  .auth-box { grid-template-columns: 1fr; max-width: 520px; }
+  .auth-photo { display: none; }
+}
+@media (max-width: 700px) {
+  .auth-page { padding: 24px 17px 48px; }
+  .auth-panel { padding: 28px 20px; }
+  .navbar .nav-container { flex-wrap: wrap; padding-top: 0; }
+  .navbar .logo { order: 1; }
+  .navbar .nav-actions { order: 2; width: auto; margin-left: auto; padding-bottom: 0; }
+  .navbar .menu-toggle { order: 3; margin-left: 0; }
+  .navbar .nav-links { order: 4; }
+  .navbar .login-btn, .navbar .register-btn { display: none; }
+  .nav-mobile-only { display: block; }
+}

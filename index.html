@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Find your perfect stay with HotelBooking."
+    />
+    <title>HotelBooking | Find Your Perfect Stay</title>
+    <script>
+
+      try {
+        var page = window.location.pathname.split("/").pop();
+        var account = JSON.parse(localStorage.getItem("hotelBookingAccount"));
+        var session = localStorage.getItem("hotelBookingSession");
+        if (page !== "login.html" && page !== "register.html" && (!account || !account.email || !account.password || !session)) {
+          window.location.replace("login.html");
+        }
+      } catch (e) {
+        window.location.replace("login.html");
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js?v=3" defer></script>
+  </head>
+  <body data-theme="light">
+    <header class="navbar">
+      <nav class="nav-container" aria-label="Main navigation">
+        <a class="logo" href="#home" aria-label="HotelBooking home">
+          <span class="logo-mark">✦</span> Hotel<span class="logo-accent"
+            >Booking</span
+          >
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a class="active" href="#home">Home</a></li>
+          <li><a href="#hotels">Hotels</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            class="theme-btn"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+          >
+            <span id="theme-icon">☾</span><span id="theme-label">Dark</span>
+          </button>
+          <a class="login-btn" href="login.html">Login</a>
+          <a class="register-btn" href="register.html">Register</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-decoration hero-decoration-one"></div>
+        <div class="hero-decoration hero-decoration-two"></div>
+        <div class="hero-container">
+          <div class="hero-content">
+            <h1>Find Your Perfect <span>Stay</span></h1>
+            <p class="hero-description">
+              Discover beautiful places, compare great hotels, and make every
+              journey an unforgettable experience.
+            </p>
+            <a class="explore-btn" href="#hotels"
+              >Explore Hotels
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-move-right preview-icon"
+              >
+                <path d="m18 8 4 4-4 4" />
+                <path d="M2 12h20" /></svg
+            ></a>
+            <div class="hero-note">
+              <span class="note-star">★★★★★</span> Find a stay you'll love
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Booking search">
+            <div class="search-heading">
+              <div>
+                <h2>Find your stay</h2>
+                <p>Search for your perfect hotel</p>
+              </div>
+              <span class="search-icon" aria-hidden="true"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-search preview-icon"
+                >
+                  <path d="m21 21-4.34-4.34" />
+                  <circle cx="11" cy="11" r="8" /></svg
+              ></span>
+            </div>
+
+            <form id="search-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group destination-group">
+                  <label for="destination">Destination</label>
+                  <div class="input-wrap">
+                    <span aria-hidden="true">⌖</span>
+                    <input
+                      type="text"
+                      id="destination"
+                      name="destination"
+                      placeholder="Where are you going?"
+                      autocomplete="off"
+                      required
+                    />
+                  </div>
+                  <small class="field-error" id="destination-error"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="check-in">Check-in</label>
+                  <div class="input-wrap">
+                    <span aria-hidden="true">▦</span>
+                    <input type="date" id="check-in" name="checkIn" required />
+                  </div>
+                  <small class="field-error" id="check-in-error"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="check-out">Check-out</label>
+                  <div class="input-wrap">
+                    <span aria-hidden="true">▦</span>
+                    <input
+                      type="date"
+                      id="check-out"
+                      name="checkOut"
+                      required
+                    />
+                  </div>
+                  <small class="field-error" id="check-out-error"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="guests">Guests</label>
+                  <div class="input-wrap">
+                    <span aria-hidden="true">♙</span>
+                    <input
+                      type="number"
+                      id="guests"
+                      name="guests"
+                      min="1"
+                      max="20"
+                      value="2"
+                      required
+                    />
+                  </div>
+                  <small class="field-error" id="guests-error"></small>
+                </div>
+              </div>
+
+              <button class="search-btn" type="submit">
+                Search Hotels
+                <span aria-hidden="true"
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-move-right preview-icon"
+                  >
+                    <path d="m18 8 4 4-4 4" />
+                    <path d="M2 12h20" /></svg
+                ></span>
+              </button>
+              <p
+                class="form-message"
+                id="form-message"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </form>
+          </aside>
+        </div>
+        <div class="hero-bottom-label">
+          <span></span> DISCOVER · STAY · ENJOY
+        </div>
+      </section>
+
+      <!-- ===== Member 2: Featured Hotels + Destinations ===== -->
+      <section class="featured-section" id="hotels">
+        <div class="section-container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">✦ FEATURED HOTELS</span>
+              <h2>Stays our guests love most</h2>
+              <p>
+                Hand-picked hotels with great reviews, great locations and
+                honest prices.
+              </p>
+            </div>
+            <a class="section-link" href="hotels.html">View all hotels →</a>
+          </div>
+          <div class="hotel-grid">
+            <article class="hotel-card">
+              <div class="hotel-card-media">
+                <img
+                  src="images/hotel-1.jpg"
+                  width="384"
+                  height="240"
+                  alt="Crowne Plaza Alexandria Mirage"
+                  loading="lazy"
+                />
+                <span class="hotel-badge">Top Rated</span>
+                <button
+                  class="wish-btn"
+                  type="button"
+                  aria-pressed="false"
+                  aria-label="Save Crowne Plaza Alexandria Mirage to favorites"
+                >
+                  ♡
+                </button>
+              </div>
+              <div class="hotel-card-body">
+                <span class="hotel-location">⌖ Alexandria, Egypt</span>
+                <h3>Crowne Plaza Alexandria Mirage</h3>
+                <div class="hotel-rating">
+                  <span class="stars">★</span> <strong>4.9</strong>
+                  <span>(312 reviews)</span>
+                </div>
+                <p class="hotel-amenities">Sea view · Pool · Breakfast</p>
+                <div class="hotel-card-footer">
+                  <div class="hotel-price">
+                    <strong>$120</strong> <span>/ night</span>
+                  </div>
+                  <a class="hotel-link" href="hotel-details.html?id=1"
+                    >View Details →</a
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="hotel-card">
+              <div class="hotel-card-media">
+                <img
+                  src="images/hotel-2.jpg"
+                  width="384"
+                  height="240"
+                  alt="JW Marriott Hotel Cairo"
+                  loading="lazy"
+                />
+                <span class="hotel-badge">Best Value</span>
+                <button
+                  class="wish-btn"
+                  type="button"
+                  aria-pressed="false"
+                  aria-label="Save JW Marriott Hotel Cairo to favorites"
+                >
+                  ♡
+                </button>
+              </div>
+              <div class="hotel-card-body">
+                <span class="hotel-location">⌖ Cairo, Egypt</span>
+                <h3>JW Marriott Hotel Cairo</h3>
+                <div class="hotel-rating">
+                  <span class="stars">★</span> <strong>4.7</strong>
+                  <span>(528 reviews)</span>
+                </div>
+                <p class="hotel-amenities">City view · Spa · Wi-Fi</p>
+                <div class="hotel-card-footer">
+                  <div class="hotel-price">
+                    <strong>$95</strong> <span>/ night</span>
+                  </div>
+                  <a class="hotel-link" href="hotel-details.html?id=2"
+                    >View Details →</a
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="hotel-card">
+              <div class="hotel-card-media">
+                <img
+                  src="images/hotel-3.jpg"
+                  width="384"
+                  height="240"
+                  alt="Steigenberger ALDAU Beach Hotel"
+                  loading="lazy"
+                />
+                <span class="hotel-badge">New</span>
+                <button
+                  class="wish-btn"
+                  type="button"
+                  aria-pressed="false"
+                  aria-label="Save Steigenberger ALDAU Beach Hotel to favorites"
+                >
+                  ♡
+                </button>
+              </div>
+              <div class="hotel-card-body">
+                <span class="hotel-location">⌖ Hurghada, Egypt</span>
+                <h3>Steigenberger ALDAU Beach Hotel</h3>
+                <div class="hotel-rating">
+                  <span class="stars">★</span> <strong>4.8</strong>
+                  <span>(204 reviews)</span>
+                </div>
+                <p class="hotel-amenities">Private beach · Pool · Gym</p>
+                <div class="hotel-card-footer">
+                  <div class="hotel-price">
+                    <strong>$140</strong> <span>/ night</span>
+                  </div>
+                  <a class="hotel-link" href="hotel-details.html?id=3"
+                    >View Details →</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="destinations-section" id="destinations">
+        <div class="section-container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">✦ POPULAR DESTINATIONS</span>
+              <h2>Where will you go next?</h2>
+              <p>Pick a destination and we'll fill in your search.</p>
+            </div>
+          </div>
+          <div class="dest-grid">
+            <a class="dest-card" href="#home" data-destination="Alexandria">
+              <img
+                src="images/dest-alexandria.jpg"
+                width="282"
+                height="360"
+                alt="Alexandria"
+                loading="lazy"
+              />
+              <div class="dest-overlay">
+                <h3>Alexandria</h3>
+                <span>48 hotels</span>
+              </div>
+            </a>
+            <a class="dest-card" href="#home" data-destination="Cairo">
+              <img
+                src="images/dest-cairo.jpg"
+                width="282"
+                height="360"
+                alt="Cairo"
+                loading="lazy"
+              />
+              <div class="dest-overlay">
+                <h3>Cairo</h3>
+                <span>92 hotels</span>
+              </div>
+            </a>
+            <a
+              class="dest-card"
+              href="#home"
+              data-destination="Sharm El Sheikh"
+            >
+              <img
+                src="images/dest-sharm.jpg"
+                width="282"
+                height="360"
+                alt="Sharm El Sheikh"
+                loading="lazy"
+              />
+              <div class="dest-overlay">
+                <h3>Sharm El Sheikh</h3>
+                <span>65 hotels</span>
+              </div>
+            </a>
+            <a class="dest-card" href="#home" data-destination="Luxor">
+              <img
+                src="images/dest-luxor.jpg"
+                width="282"
+                height="360"
+                alt="Luxor"
+                loading="lazy"
+              />
+              <div class="dest-overlay">
+                <h3>Luxor</h3>
+                <span>37 hotels</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+      <!-- ===== End Member 2 ===== -->
+
+      <!-- Reserved for the team: remaining landing-page sections -->
+      <section class="placeholder-section about-placeholder" id="about">
+        <span class="section-kicker">ABOUT HOTELBOOKING</span>
+        <h2>Make every stay memorable</h2>
+        <p>
+          This area can be connected to the team's About Us and landing-page
+          sections.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <a class="logo" href="index.html#home" aria-label="HotelBooking home">
+            <span class="logo-mark">✦</span> Hotel<span class="logo-accent"
+              >Booking</span
+            >
+          </a>
+          <p>
+            Compare hotels across Egypt, see honest prices, and book in a few
+            clicks.
+          </p>
+          <ul class="footer-social" aria-label="Social media">
+            <li>
+              <a href="#" aria-label="Facebook"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"
+                  /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="#" aria-label="Instagram"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.2" cy="6.8" r=".8" fill="currentColor" /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="#" aria-label="X"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"
+                  /></svg
+              ></a>
+            </li>
+          </ul>
+        </div>
+
+        <nav class="footer-col" aria-label="Explore">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#hotels">Featured hotels</a></li>
+            <li><a href="index.html#destinations">Destinations</a></li>
+            <li><a href="about.html">About us</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Account">
+          <h3>Your account</h3>
+          <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="hotel-details.html?id=1">Book a room</a></li>
+            <li><a href="about.html#faq">Help and FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul class="footer-contact">
+            <li>Alexandria, Egypt</li>
+            <li>
+              <a href="mailto:hello@hotelbooking.demo"
+                >hello@hotelbooking.demo</a
+              >
+            </li>
+            <li><a href="tel:+20350000000">+20 3 500 0000</a></li>
+            <li>Support: every day, 9:00 to 21:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          © <span id="current-year"></span> HotelBooking. Team project demo.
+        </p>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

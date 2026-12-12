@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Browse hotels, compare prices and find your perfect stay."
+    />
+    <title>Explore Hotels | HotelBooking</title>
+    <script>
+      try {
+        var page = window.location.pathname.split("/").pop();
+        var account = JSON.parse(localStorage.getItem("hotelBookingAccount"));
+        var session = localStorage.getItem("hotelBookingSession");
+        if (page !== "login.html" && page !== "register.html" && (!account || !account.email || !account.password || !session)) {
+          window.location.replace("login.html");
+        }
+      } catch (e) {
+        window.location.replace("login.html");
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="hotels.css" />
+    <script src="hotels.js?v=2" defer></script>
+  </head>
+  <body data-theme="light">
+    <header class="navbar">
+      <nav class="nav-container" aria-label="Main navigation">
+        <a class="logo" href="index.html#home" aria-label="HotelBooking home">
+          <span class="logo-mark">✦</span> Hotel<span class="logo-accent"
+            >Booking</span
+          >
+        </a>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li>
+            <a class="active" href="hotels.html" aria-current="page">Hotels</a>
+          </li>
+          <li><a href="about.html">About Us</a></li>
+          <li class="nav-mobile-only"><a href="login.html">Login</a></li>
+          <li class="nav-mobile-only"><a href="register.html">Register</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="theme-btn"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+          >
+            <span id="theme-icon">☾</span><span id="theme-label">Dark</span>
+          </button>
+          <a class="login-btn" href="login.html">Login</a>
+          <a class="register-btn" href="register.html">Register</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="hotels-page">
+      <section class="hotels-hero">
+        <div class="section-container">
+          <span class="section-kicker">✦ FIND YOUR NEXT STAY</span>
+          <h1>Explore Our Hotels</h1>
+          <p>
+            Compare stays, discover great locations and find the right hotel for
+            your trip.
+          </p>
+          <form class="hotel-search" id="hotel-search-form">
+            <label class="search-field" for="hotel-search-input">
+              <span>Hotel name or destination</span>
+              <input
+                id="hotel-search-input"
+                type="search"
+                placeholder="Try Alexandria or Crowne Plaza"
+              />
+            </label>
+            <button class="search-submit" type="submit">
+              Search Hotels <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="listing-section">
+        <div class="section-container">
+          <div class="listing-heading">
+            <div>
+              <span class="section-kicker">AVAILABLE STAYS</span>
+              <h2>Find the perfect place</h2>
+            </div>
+            <label class="sort-control" for="sort-by"
+              >Sort by
+              <select id="sort-by">
+                <option value="recommended">Recommended</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating-high">Highest Rated</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="listing-layout">
+            <aside class="filters-panel" aria-labelledby="filters-title">
+              <div class="filters-heading">
+                <h2 id="filters-title">Filters</h2>
+                <button id="clear-filters" class="clear-filters" type="button">
+                  Clear all
+                </button>
+              </div>
+              <div class="filter-group">
+                <label for="city-filter">Destination / City</label>
+                <select id="city-filter">
+                  <option value="all">All cities</option>
+                  <option value="Alexandria">Alexandria</option>
+                  <option value="Cairo">Cairo</option>
+                  <option value="Hurghada">Hurghada</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <h3>Price per night (USD)</h3>
+                <div class="price-inputs">
+                  <label for="min-price"
+                    >Min
+                    <input
+                      id="min-price"
+                      type="number"
+                      min="0"
+                      placeholder="0"
+                    />
+                  </label>
+                  <label for="max-price"
+                    >Max
+                    <input
+                      id="max-price"
+                      type="number"
+                      min="0"
+                      placeholder="500"
+                    />
+                  </label>
+                </div>
+              </div>
+              <div class="filter-group">
+                <label for="star-filter">Star rating</label>
+                <select id="star-filter">
+                  <option value="all">All ratings</option>
+                  <option value="5">5 stars</option>
+                  <option value="4">4 stars</option>
+                  <option value="3">3 stars</option>
+                </select>
+              </div>
+            </aside>
+
+            <div class="results-area">
+              <div class="results-topline">
+                <p id="results-count" aria-live="polite">Showing hotels</p>
+                <span>Prices are per night</span>
+              </div>
+              <div class="hotel-grid listing-grid" id="hotels-grid"></div>
+              <div class="no-results" id="no-results" hidden>
+                <span class="no-results-icon">⌕</span>
+                <h3>No hotels found</h3>
+                <p>Try changing your search or filters.</p>
+                <button
+                  class="search-submit"
+                  id="reset-from-empty"
+                  type="button"
+                >
+                  Clear filters
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <a class="logo" href="index.html#home"
+            ><span class="logo-mark">✦</span> Hotel<span class="logo-accent"
+              >Booking</span
+            ></a
+          >
+          <p>
+            Compare hotels across Egypt, see honest prices, and book in a few
+            clicks.
+          </p>
+        </div>
+        <nav class="footer-col" aria-label="Quick links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="hotels.html">Hotels</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Account links">
+          <h3>Account</h3>
+          <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </nav>
+        <div class="footer-col footer-contact">
+          <h3>Contact</h3>
+          <ul>
+            <li>
+              <a href="mailto:hello@hotelbooking.demo"
+                >hello@hotelbooking.demo</a
+              >
+            </li>
+            <li><a href="tel:+20350000000">+20 3 500 0000</a></li>
+            <li>Support: every day, 9:00 to 21:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © <span id="current-year"></span> HotelBooking. Team project demo.
+        </p>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

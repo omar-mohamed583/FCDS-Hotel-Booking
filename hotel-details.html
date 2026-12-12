@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Crowne Plaza Alexandria Mirage: photos, amenities, rooms, prices and guest reviews.">
+  <title>Crowne Plaza Alexandria Mirage | HotelBooking</title>
+  <script>
+    // Account guard (inline copy of the guard in script.js): no account or not
+    // logged in -> login page. Inline so it cannot be served stale from cache.
+    try {
+      var page = window.location.pathname.split("/").pop();
+      var account = JSON.parse(localStorage.getItem("hotelBookingAccount"));
+      var session = localStorage.getItem("hotelBookingSession");
+      if (page !== "login.html" && page !== "register.html" && (!account || !account.email || !account.password || !session)) {
+        window.location.replace("login.html");
+      }
+    } catch (e) {
+      window.location.replace("login.html");
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="hotel-details.css">
+  <script src="script.js?v=3" defer></script>
+  <script src="hotel-details.js?v=2" defer></script>
+</head>
+<body data-theme="light">
+  <header class="navbar">
+    <nav class="nav-container" aria-label="Main navigation">
+      <a class="logo" href="index.html#home" aria-label="HotelBooking home">
+        <span class="logo-mark">✦</span> Hotel<span class="logo-accent">Booking</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a class="active" href="index.html#hotels" aria-current="page">Hotels</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="nav-mobile-only"><a href="login.html">Login</a></li>
+        <li class="nav-mobile-only"><a href="register.html">Register</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <span id="theme-icon">☾</span><span id="theme-label">Dark</span>
+        </button>
+        <a class="login-btn" href="login.html">Login</a>
+        <a class="register-btn" href="register.html">Register</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="details-page">
+    <div class="section-container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html#home">Home</a> <span aria-hidden="true">/</span>
+        <a href="index.html#hotels">Hotels</a> <span aria-hidden="true">/</span>
+        <span aria-current="page">Crowne Plaza Alexandria Mirage</span>
+      </nav>
+
+      <header class="details-header">
+        <div>
+          <span class="hotel-location">⌖ Alexandria, Egypt</span>
+          <h1>Crowne Plaza Alexandria Mirage</h1>
+          <div class="hotel-rating">
+            <span class="stars" aria-label="5 star hotel">★★★★★</span>
+            <strong>4.9</strong> <span>(312 reviews)</span>
+          </div>
+        </div>
+        <div class="header-price">
+          <span>From</span>
+          <strong>$120</strong>
+          <span>/ night</span>
+        </div>
+      </header>
+
+      <section class="gallery" aria-label="Photo gallery">
+        <figure class="gallery-item gallery-main">
+          <img src="images/hotel-1.jpg" width="384" height="240" alt="Front view of Crowne Plaza Alexandria Mirage">
+        </figure>
+        <figure class="gallery-item">
+          <img src="images/dest-alexandria.jpg" width="282" height="360" alt="Alexandria seafront near the hotel">
+        </figure>
+        <figure class="gallery-item">
+          <img src="images/hotel-3.jpg" width="384" height="240" alt="Beachfront and pool area">
+        </figure>
+      </section>
+
+      <div class="details-layout">
+        <div class="details-content">
+          <section class="details-block" id="about-hotel">
+            <h2>About this hotel</h2>
+            <p>
+              Crowne Plaza Alexandria Mirage sits on the Mediterranean coast, a short walk from the
+              beach and a quick drive from the city centre. Rooms are bright and quiet, most have a
+              sea view, and breakfast is served every morning. It suits families, couples and
+              business travellers who want a comfortable base in Alexandria.
+            </p>
+            <p class="hotel-facts">
+              <span>Check-in from 2:00 PM</span>
+              <span>Check-out until 12:00 PM</span>
+              <span>Free cancellation up to 48 hours before</span>
+            </p>
+          </section>
+
+          <section class="details-block" id="amenities">
+            <h2>Amenities</h2>
+            <ul class="amenities-list">
+              <li><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2 8c2-2 4-2 5 0s3 2 5 0 4-2 5 0 3 2 5 0"/><path d="M2 14c2-2 4-2 5 0s3 2 5 0 4-2 5 0 3 2 5 0"/></svg></span> Sea view</li>
+              <li><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="17" cy="5" r="2"/><path d="M4 12l6-4 4 3"/><path d="M2 18c2-2 4-2 5 0s3 2 5 0 4-2 5 0 3 2 5 0"/></svg></span> Outdoor pool</li>
+              <li><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 4c0 2 2 2 2 4M13 4c0 2 2 2 2 4"/></svg></span> Free breakfast</li>
+              <li><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg></span> Free Wi-Fi</li>
+              <li><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span> Gym</li>
+              <li><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 17V8h4a3 3 0 0 1 0 6H9"/></svg></span> Free parking</li>
+              <li><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg></span> Air conditioning</li>
+              <li><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 18h16M5 18a7 7 0 0 1 14 0M12 8V5M10 5h4"/></svg></span> 24-hour reception</li>
+            </ul>
+          </section>
+
+          <section class="details-block" id="rooms">
+            <h2>Rooms and prices</h2>
+            <div class="room-list">
+              <article class="room-card">
+                <div class="room-info">
+                  <h3>Standard Room</h3>
+                  <p>1 double bed · up to 2 guests · 28 m²</p>
+                  <p class="room-includes">Includes: breakfast, Wi-Fi, city view</p>
+                </div>
+                <div class="room-price"><strong>$120</strong> <span>/ night</span></div>
+              </article>
+              <article class="room-card">
+                <div class="room-info">
+                  <h3>Deluxe Sea View</h3>
+                  <p>1 king bed · up to 3 guests · 34 m²</p>
+                  <p class="room-includes">Includes: breakfast, Wi-Fi, sea view, balcony</p>
+                </div>
+                <div class="room-price"><strong>$155</strong> <span>/ night</span></div>
+              </article>
+              <article class="room-card">
+                <div class="room-info">
+                  <h3>Family Suite</h3>
+                  <p>2 bedrooms · up to 5 guests · 55 m²</p>
+                  <p class="room-includes">Includes: breakfast, Wi-Fi, sea view, pool access</p>
+                </div>
+                <div class="room-price"><strong>$230</strong> <span>/ night</span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="details-block" id="reviews">
+            <h2>Guest reviews</h2>
+            <p class="reviews-summary"><span class="stars">★</span> <strong>4.9</strong> out of 5 from 312 guests</p>
+            <div class="review-list">
+              <article class="review-card">
+                <div class="review-head">
+                  <span class="avatar" aria-hidden="true">S</span>
+                  <div><h3>Sara Mahmoud</h3><span class="stars" aria-label="5 out of 5">★★★★★</span></div>
+                </div>
+                <p>Waking up to the sea was perfect. The staff were friendly and breakfast was great.</p>
+              </article>
+              <article class="review-card">
+                <div class="review-head">
+                  <span class="avatar" aria-hidden="true">O</span>
+                  <div><h3>Omar Khaled</h3><span class="stars" aria-label="5 out of 5">★★★★★</span></div>
+                </div>
+                <p>Clean rooms and a very quiet floor. The pool was the best part of our trip.</p>
+              </article>
+              <article class="review-card">
+                <div class="review-head">
+                  <span class="avatar" aria-hidden="true">L</span>
+                  <div><h3>Laura Bennett</h3><span class="stars" aria-label="4 out of 5">★★★★☆</span></div>
+                </div>
+                <p>Great location and a comfortable bed. Check-in was a little slow but everything else was good.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <aside class="booking-panel" aria-label="Book this hotel">
+          <h2>Book your stay</h2>
+          <form id="booking-form" novalidate>
+            <div class="form-group">
+              <label for="book-room">Room type</label>
+              <div class="input-wrap">
+                <select id="book-room" name="room">
+                  <option value="120">Standard Room · $120</option>
+                  <option value="155">Deluxe Sea View · $155</option>
+                  <option value="230">Family Suite · $230</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="book-check-in">Check-in</label>
+              <div class="input-wrap"><span aria-hidden="true">▦</span>
+                <input type="date" id="book-check-in" name="checkIn" required>
+              </div>
+              <small class="field-error" id="book-check-in-error"></small>
+            </div>
+            <div class="form-group">
+              <label for="book-check-out">Check-out</label>
+              <div class="input-wrap"><span aria-hidden="true">▦</span>
+                <input type="date" id="book-check-out" name="checkOut" required>
+              </div>
+              <small class="field-error" id="book-check-out-error"></small>
+            </div>
+            <div class="form-group">
+              <label for="book-guests">Guests</label>
+              <div class="input-wrap"><span aria-hidden="true">♙</span>
+                <input type="number" id="book-guests" name="guests" min="1" max="5" value="2" required>
+              </div>
+              <small class="field-error" id="book-guests-error"></small>
+            </div>
+
+            <dl class="price-summary">
+              <div><dt>Price per night</dt><dd id="summary-rate">$120</dd></div>
+              <div><dt>Nights</dt><dd id="summary-nights">0</dd></div>
+              <div class="price-total"><dt>Total</dt><dd id="summary-total">$0</dd></div>
+            </dl>
+
+            <button class="search-btn" type="submit">Book now <span aria-hidden="true">→</span></button>
+            <p class="form-message" id="book-message" role="status" aria-live="polite"></p>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a class="logo" href="index.html#home" aria-label="HotelBooking home">
+          <span class="logo-mark">✦</span> Hotel<span class="logo-accent">Booking</span>
+        </a>
+        <p>Compare hotels across Egypt, see honest prices, and book in a few clicks.</p>
+        <ul class="footer-social" aria-label="Social media">
+          <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></a></li>
+          <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg></a></li>
+          <li><a href="#" aria-label="X"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer-col" aria-label="Explore">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#hotels">Featured hotels</a></li>
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="about.html">About us</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Account">
+        <h3>Your account</h3>
+        <ul>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="hotel-details.html?id=1">Book a room</a></li>
+          <li><a href="about.html#faq">Help and FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul class="footer-contact">
+          <li>Alexandria, Egypt</li>
+          <li><a href="mailto:hello@hotelbooking.demo">hello@hotelbooking.demo</a></li>
+          <li><a href="tel:+20350000000">+20 3 500 0000</a></li>
+          <li>Support: every day, 9:00 to 21:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="current-year"></span> HotelBooking. Team project demo.</p>
+      <ul>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

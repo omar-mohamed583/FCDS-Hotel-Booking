@@ -1,0 +1,439 @@
+/* =====================================================
+   ABOUT US PAGE (Member 4)
+   Loaded after style.css. Uses the shared custom properties only,
+   so light/dark and any Figma color changes carry over automatically.
+===================================================== */
+.about-hero {
+  padding: 84px 24px 96px;
+  color: #fff;
+  background:
+    radial-gradient(
+      ellipse at 85% 10%,
+      rgba(217, 168, 108, 0.28),
+      transparent 30%
+    ),
+    linear-gradient(118deg, #10263d 0%, #23466d 60%, #345b7d 100%);
+}
+.about-hero-inner {
+  width: min(100%, var(--container-width));
+  margin: 0 auto;
+}
+.about-hero h1 {
+  max-width: 760px;
+  margin: 22px 0 20px;
+  font-size: clamp(34px, 4.6vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -1.8px;
+}
+.about-hero p {
+  max-width: 600px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 17px;
+  line-height: 1.8;
+}
+.breadcrumb.on-dark {
+  display: flex;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+}
+.breadcrumb.on-dark a:hover {
+  color: var(--accent-color);
+}
+
+.about-section {
+  padding: 96px 24px;
+  background: var(--background-color);
+}
+.about-section.values,
+.about-section.faq {
+  background: var(--section-background);
+}
+.about-section h2 {
+  color: var(--text-color);
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+.about-section p {
+  color: var(--secondary-text);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Story */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+.story-media {
+  position: relative;
+  padding-bottom: 60px;
+}
+.story-img-main {
+  display: block;
+  width: 86%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+}
+.story-img-small {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44%;
+  height: 250px;
+  object-fit: cover;
+  border: 6px solid var(--background-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+}
+.story-text h2 {
+  margin-bottom: 20px;
+}
+.story-text p + p {
+  margin-top: 14px;
+}
+.check-list {
+  margin: 24px 0 30px;
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+.check-list li {
+  position: relative;
+  padding-left: 30px;
+  color: var(--text-color);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.check-list li::before {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  content: "✓";
+  color: #1c3045;
+  background: var(--accent-color);
+  font-size: 11px;
+  font-weight: 800;
+}
+.about-btn {
+  color: #fff;
+  background: var(--primary-color);
+}
+.about-btn:hover {
+  background: var(--primary-hover);
+  color: #fff;
+}
+body[data-theme="dark"] .about-btn {
+  color: #1c3045;
+  background: var(--accent-color);
+}
+body[data-theme="dark"] .about-btn:hover {
+  background: #fff;
+}
+
+/* Stats */
+.about-stats {
+  padding: 64px 24px;
+  background: var(--primary-color);
+  color: #fff;
+}
+body[data-theme="dark"] .about-stats {
+  background: var(--card-background);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+.stat strong {
+  display: block;
+  font-size: 46px;
+  letter-spacing: -1.5px;
+  color: var(--accent-color);
+  font-variant-numeric: tabular-nums;
+}
+.stat span {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+}
+
+/* Values */
+.values .section-header,
+.steps .section-header {
+  margin-bottom: 48px;
+}
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--section-gap, 24px);
+}
+.value-card {
+  padding: 28px 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--card-background);
+  transition:
+    transform var(--transition),
+    border-color var(--transition);
+}
+.value-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--secondary-color);
+}
+.value-icon {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 20px;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--primary-color);
+  background: rgba(217, 168, 108, 0.2);
+}
+body[data-theme="dark"] .value-icon {
+  color: var(--accent-color);
+}
+.value-card h3 {
+  margin-bottom: 8px;
+  color: var(--text-color);
+  font-size: 18px;
+  letter-spacing: -0.3px;
+}
+.value-card p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Steps */
+.steps-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  list-style: none;
+  counter-reset: s;
+}
+.steps-list::before {
+  position: absolute;
+  top: 25px;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  content: "";
+  background: var(--border-color);
+}
+.steps-list li {
+  position: relative;
+  text-align: center;
+}
+.step-num {
+  position: relative;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 22px;
+  place-items: center;
+  border: 1px solid var(--secondary-color);
+  border-radius: 50%;
+  color: var(--text-color);
+  background: var(--background-color);
+  font-size: 18px;
+  font-weight: 800;
+}
+.steps-list h3 {
+  margin-bottom: 8px;
+  color: var(--text-color);
+  font-size: 20px;
+}
+.steps-list p {
+  max-width: 300px;
+  margin: 0 auto;
+  font-size: 14px;
+}
+
+/* FAQ */
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 72px;
+  align-items: start;
+}
+.faq-intro p {
+  margin-top: 16px;
+}
+.faq-intro a {
+  color: var(--primary-color);
+  font-weight: 700;
+  text-decoration: underline;
+}
+body[data-theme="dark"] .faq-intro a {
+  color: var(--accent-color);
+}
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+.faq-list details {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--card-background);
+  transition: border-color var(--transition);
+}
+.faq-list details[open] {
+  border-color: var(--secondary-color);
+}
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-list summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--secondary-color);
+  font-size: 24px;
+  font-weight: 400;
+  transition: transform var(--transition);
+}
+.faq-list details[open] summary::after {
+  transform: rotate(45deg);
+}
+.faq-list details p {
+  padding: 0 22px 22px;
+}
+
+/* CTA */
+.about-cta {
+  padding: 0 24px 96px;
+  background: var(--section-background);
+}
+.cta-inner {
+  width: min(100%, var(--container-width));
+  margin: 0 auto;
+  padding: 64px 32px;
+  text-align: center;
+  color: #fff;
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      ellipse at 85% 0%,
+      rgba(217, 168, 108, 0.3),
+      transparent 40%
+    ),
+    linear-gradient(118deg, #10263d, #23466d);
+}
+.cta-inner h2 {
+  color: #fff;
+  font-size: 34px;
+  letter-spacing: -1px;
+}
+.cta-inner p {
+  margin: 12px 0 28px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (max-width: 950px) {
+  .story-grid,
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 36px;
+  }
+}
+@media (max-width: 700px) {
+  .about-hero {
+    padding: 56px 17px 64px;
+  }
+  .about-section {
+    padding: 64px 17px;
+  }
+  .about-cta {
+    padding: 0 17px 64px;
+  }
+  .about-section h2,
+  .cta-inner h2 {
+    font-size: 27px;
+  }
+  .story-img-main {
+    height: 300px;
+  }
+  .story-img-small {
+    height: 180px;
+  }
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+  .steps-list {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .steps-list::before {
+    display: none;
+  }
+  .stat strong {
+    font-size: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .value-card,
+  .faq-list summary::after {
+    transition: none;
+  }
+}
+
+/* Login/Register links shown inside the mobile menu only (same rule as hotel-details.css) */
+.nav-mobile-only {
+  display: none;
+}
+@media (max-width: 700px) {
+  .nav-mobile-only {
+    display: block;
+  }
+}
+.about-hero h1 {
+  text-wrap: balance;
+}
+
+/* Playfair Display on this page: explicit here (loaded after style.css)
+   so the About page font does not depend only on the shared body rule. */
+body {
+  font-family: "Playfair Display", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+button,
+input,
+select,
+textarea,
+summary {
+  font-family: inherit;
+}

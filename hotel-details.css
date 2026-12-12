@@ -1,0 +1,97 @@
+/* =====================================================
+   HOTEL DETAILS PAGE (page 3)
+   Loaded after style.css. Uses the shared custom properties only.
+===================================================== */
+.details-page { padding: 40px 24px 80px; background: var(--background-color); }
+
+.breadcrumb { display: flex; flex-wrap: wrap; gap: var(--spacing-small); margin-bottom: var(--spacing-medium); color: var(--secondary-text); font-size: 13px; }
+.breadcrumb a:hover { color: var(--secondary-color); }
+
+.details-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-large); margin-bottom: var(--spacing-large); }
+.details-header h1 { margin: var(--spacing-small) 0 10px; color: var(--text-color); font-size: 34px; letter-spacing: -1px; }
+.header-price { text-align: right; color: var(--secondary-text); font-size: 13px; }
+.header-price strong { color: var(--text-color); font-size: 30px; }
+
+/* Gallery */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-medium); margin-bottom: var(--spacing-large); }
+.gallery-item { overflow: hidden; height: 300px; border-radius: var(--border-radius); box-shadow: var(--shadow-soft); }
+.gallery-item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms ease; }
+.gallery-item:hover img { transform: scale(1.05); }
+
+/* Layout */
+.details-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--spacing-large); align-items: start; }
+.details-block { margin-bottom: var(--spacing-large); padding-bottom: var(--spacing-large); border-bottom: 1px solid var(--border-color); }
+.details-block:last-child { border-bottom: 0; }
+.details-block h2 { margin-bottom: var(--spacing-medium); color: var(--text-color); font-size: 24px; letter-spacing: -.5px; }
+.details-block p { color: var(--secondary-text); font-size: 15px; line-height: 1.8; }
+.hotel-facts { display: flex; flex-wrap: wrap; gap: var(--spacing-small); margin-top: var(--spacing-medium); }
+.hotel-facts span { padding: 8px 14px; border: 1px solid var(--border-color); border-radius: 20px; background: var(--section-background); font-size: 13px; }
+
+/* Amenities */
+.amenities-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-medium); list-style: none; }
+.amenities-list li { display: flex; align-items: center; gap: 12px; color: var(--text-color); font-size: 14px; font-weight: 600; }
+.amenity-icon { display: grid; flex: 0 0 auto; width: 40px; height: 40px; place-items: center; border-radius: 10px; background: var(--section-background); font-size: 20px; color: var(--secondary-color); }
+
+/* Rooms */
+.room-list { display: grid; gap: var(--spacing-medium); }
+.room-card { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-medium); padding: 20px; border: 1px solid var(--border-color); border-radius: var(--border-radius); background: var(--card-background); transition: border-color var(--transition); }
+.room-card:hover { border-color: var(--secondary-color); }
+.room-card h3 { margin-bottom: 6px; color: var(--text-color); font-size: 18px; }
+.room-card p { font-size: 14px; line-height: 1.6; }
+.room-card .room-includes { color: var(--secondary-color); font-weight: 600; }
+.room-price { flex: 0 0 auto; text-align: right; color: var(--secondary-text); font-size: 12px; }
+.room-price strong { color: var(--text-color); font-size: 24px; }
+
+/* Reviews */
+.reviews-summary { margin-bottom: var(--spacing-medium); }
+.reviews-summary strong { color: var(--text-color); }
+.review-list { display: grid; gap: var(--spacing-medium); }
+.review-card { padding: 20px; border: 1px solid var(--border-color); border-radius: var(--border-radius); background: var(--card-background); }
+.review-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.review-head h3 { color: var(--text-color); font-size: 15px; }
+.avatar { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; color: #fff; background: var(--primary-color); font-weight: 800; }
+body[data-theme="dark"] .avatar { color: #1c3045; background: var(--accent-color); }
+
+/* Booking panel */
+.booking-panel { position: sticky; top: 100px; padding: 26px; border: 1px solid var(--border-color); border-radius: 16px; background: var(--card-background); box-shadow: var(--shadow-soft); }
+.booking-panel h2 { margin-bottom: var(--spacing-medium); color: var(--text-color); font-size: 22px; }
+.booking-panel .form-group { margin-bottom: 6px; }
+.input-wrap select { width: 100%; height: 45px; border: 0; outline: 0; color: var(--text-color); background: transparent; font-size: 13px; }
+.input-wrap select option { color: #1d2938; }
+.price-summary { margin: var(--spacing-medium) 0; padding-top: var(--spacing-medium); border-top: 1px solid var(--border-color); }
+.price-summary div { display: flex; justify-content: space-between; padding: 5px 0; color: var(--secondary-text); font-size: 14px; }
+.price-summary dd { color: var(--text-color); font-weight: 700; }
+.price-summary .price-total { margin-top: var(--spacing-small); padding-top: 12px; border-top: 1px solid var(--border-color); font-size: 17px; }
+.price-total dt, .price-total dd { color: var(--text-color); font-weight: 800; }
+.booking-panel .search-btn { margin-top: 0; }
+
+/* Tablet and phone */
+@media (max-width: 950px) {
+  .details-layout { grid-template-columns: 1fr; }
+  .booking-panel { position: static; }
+}
+@media (max-width: 700px) {
+  .details-page { padding: 24px 17px 60px; }
+  .details-header { flex-direction: column; align-items: flex-start; gap: var(--spacing-medium); }
+  .details-header h1 { font-size: 27px; }
+  .header-price { text-align: left; }
+  .gallery { grid-template-columns: 1fr; }
+  .gallery-item { height: 220px; }
+  .amenities-list { grid-template-columns: 1fr; }
+  .room-card { flex-direction: column; align-items: flex-start; }
+  .room-price { text-align: left; }
+}
+.form-message.is-error { color: #d9534f; }
+
+/* Mobile navbar: logo, theme button and hamburger in one row.
+   Login and Register move into the hamburger menu. */
+.nav-mobile-only { display: none; }
+@media (max-width: 700px) {
+  .navbar .nav-container { flex-wrap: wrap; padding-top: 0; }
+  .navbar .logo { order: 1; }
+  .navbar .nav-actions { order: 2; width: auto; margin-left: auto; padding-bottom: 0; }
+  .navbar .menu-toggle { order: 3; margin-left: 0; }
+  .navbar .nav-links { order: 4; }
+  .navbar .login-btn, .navbar .register-btn { display: none; }
+  .nav-mobile-only { display: block; }
+}
