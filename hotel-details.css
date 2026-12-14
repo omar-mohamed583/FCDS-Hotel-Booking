@@ -85,13 +85,10 @@ body[data-theme="dark"] .avatar { color: #1c3045; background: var(--accent-color
 
 /* Mobile navbar: logo, theme button and hamburger in one row.
    Login and Register move into the hamburger menu. */
-.nav-mobile-only { display: none; }
 @media (max-width: 700px) {
   .navbar .nav-container { flex-wrap: wrap; padding-top: 0; }
   .navbar .logo { order: 1; }
   .navbar .nav-actions { order: 2; width: auto; margin-left: auto; padding-bottom: 0; }
   .navbar .menu-toggle { order: 3; margin-left: 0; }
   .navbar .nav-links { order: 4; }
-  .navbar .login-btn, .navbar .register-btn { display: none; }
-  .nav-mobile-only { display: block; }
 }

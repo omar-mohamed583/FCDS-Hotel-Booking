@@ -1,53 +1,53 @@
-// Account guard: no stored account, or not logged in -> go to the login page.
-// (Registering alone is not enough: auth.js sets "hotelBookingSession" on login.)
-// Login/Register pages are exempt, otherwise they would redirect to themselves.
-(() => {
-  const page = window.location.pathname.split("/").pop();
-  if (page === "login.html" || page === "register.html") return;
-  let account = null;
-  let session = null;
+(async () => {
+  let hotels = [];
   try {
-    account = JSON.parse(localStorage.getItem("hotelBookingAccount"));
-    session = localStorage.getItem("hotelBookingSession");
+    hotels = await window.HotelBooking.loadHotels();
   } catch {
-    account = null;
-    session = null;
+    console.error("Error Occurred in about.js file");
   }
-  if (!account || !account.email || !account.password || !session) {
-    window.location.replace("login.html");
+  const stats = {
+    hotels: hotels.length,
+    cities: new Set(hotels.map((hotel) => hotel.city)).size,
+    price: hotels.length ? Math.min(...hotels.map((hotel) => hotel.price)) : 0,
+    rating: hotels.length ? hotels.reduce((total, hotel) => total + hotel.rating, 0) / hotels.length : 0,
+  };
+
+  document.querySelectorAll("[data-stat]").forEach((element) => {
+    const value = stats[element.dataset.stat];
+    element.dataset.count = String(value);
+  });
+
+  const counters = document.querySelectorAll("[data-count]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function format(element, value) {
+    const decimals = Number(element.dataset.decimals || 0);
+    element.textContent = (element.dataset.prefix || "") + value.toFixed(decimals) + (element.dataset.suffix || "");
+  }
+
+  function animate(element) {
+    const target = Number(element.dataset.count);
+    if (reduceMotion) return format(element, target);
+    const start = performance.now();
+    const duration = 1400;
+    (function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      format(element, target * (1 - Math.pow(1 - progress, 3)));
+      if (progress < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animate(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach((counter) => observer.observe(counter));
+  } else {
+    counters.forEach((counter) => format(counter, Number(counter.dataset.count)));
   }
 })();
-
-
-const yearEl = document.getElementById("current-year");
-if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-// Count the numbers up once, when the stats band scrolls into view
-const counters = document.querySelectorAll("[data-count]");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function format(el, value) {
-  const decimals = Number(el.dataset.decimals || 0);
-  el.textContent = value.toFixed(decimals) + (el.dataset.suffix || "");
-}
-
-function animate(el) {
-  const target = Number(el.dataset.count);
-  if (reduceMotion) return format(el, target);
-  const start = performance.now();
-  const duration = 1400;
-  (function tick(now) {
-    const p = Math.min((now - start) / duration, 1);
-    format(el, target * (1 - Math.pow(1 - p, 3)));
-    if (p < 1) requestAnimationFrame(tick);
-  })(start);
-}
-
-if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { animate(e.target); io.unobserve(e.target); } });
-  }, { threshold: 0.4 });
-  counters.forEach((c) => io.observe(c));
-} else {
-  counters.forEach((c) => format(c, Number(c.dataset.count)));
-}

@@ -5,27 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Learn who is behind HotelBooking, how we pick hotels and how booking works.">
   <title>About Us | HotelBooking</title>
-  <script>
-    // Account guard (inline copy of the guard in script.js): no account or not
-    // logged in -> login page. Inline so it cannot be served stale from cache.
-    try {
-      var page = window.location.pathname.split("/").pop();
-      var account = JSON.parse(localStorage.getItem("hotelBookingAccount"));
-      var session = localStorage.getItem("hotelBookingSession");
-      if (page !== "login.html" && page !== "register.html" && (!account || !account.email || !account.password || !session)) {
-        window.location.replace("login.html");
-      }
-    } catch (e) {
-      window.location.replace("login.html");
-    }
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="about.css">
-  <script src="script.js?v=3" defer></script>
-  <script src="about.js?v=2" defer></script>
+  <script src="hotel-data.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="about.js" defer></script>
 </head>
 <body data-theme="light">
   <header class="navbar">
@@ -68,24 +55,24 @@
         </div>
         <div class="story-text">
           <h2>Built in Alexandria, for travelers across Egypt</h2>
-          <p>We began with the hotels we knew best, the ones along the Alexandria corniche, and grew to Cairo, Sharm El Sheikh and Luxor.</p>
-          <p>Every hotel on the site is checked for accurate photos, a clear price per night and recent guest reviews. If a listing can't meet that, it doesn't go live.</p>
+          <p>We began with the hotels we knew best along the Alexandria corniche, then added city stays in Cairo and a Red Sea escape in Hurghada.</p>
+          <p>The catalog brings together hotel photos, nightly rates, room details, amenities and sample guest feedback so you can compare each stay.</p>
           <ul class="check-list">
-            <li>The price you see is the price per night, taxes shown up front</li>
-            <li>Reviews come only from guests who stayed</li>
-            <li>Free cancellation is marked on every room that offers it</li>
+            <li>See the selected room rate and total for your dates before saving a booking</li>
+            <li>Review sample guest feedback and hotel amenities on each details page</li>
+            <li>Manage saved hotels and demo bookings from your account menu</li>
           </ul>
-          <a class="explore-btn about-btn" href="index.html#hotels">Browse hotels <span aria-hidden="true">→</span></a>
+          <a class="explore-btn about-btn" href="hotels.html">Browse hotels <span aria-hidden="true">&#8594;</span></a>
         </div>
       </div>
     </section>
 
     <section class="about-stats" aria-label="HotelBooking in numbers">
       <div class="section-container stats-grid">
-        <div class="stat"><strong data-count="242" data-suffix="">0</strong><span>hotels listed</span></div>
-        <div class="stat"><strong data-count="4" data-suffix="">0</strong><span>destinations</span></div>
-        <div class="stat"><strong data-count="48" data-suffix="K+">0</strong><span>stays booked</span></div>
-        <div class="stat"><strong data-count="4.8" data-suffix="" data-decimals="1">0</strong><span>average guest rating</span></div>
+        <div class="stat"><strong data-stat="hotels" data-count="0" data-suffix="">0</strong><span>hotels listed</span></div>
+        <div class="stat"><strong data-stat="cities" data-count="0" data-suffix="">0</strong><span>destinations</span></div>
+        <div class="stat"><strong data-stat="price" data-count="0" data-prefix="$" data-suffix="">0</strong><span>starting price per night</span></div>
+        <div class="stat"><strong data-stat="rating" data-count="0" data-suffix="" data-decimals="1">0</strong><span>average guest rating</span></div>
       </div>
     </section>
 
@@ -100,23 +87,23 @@
         <div class="values-grid">
           <article class="value-card">
             <span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M16.5 7.5C15.8 6.3 14.2 5.5 12 5.5c-2.5 0-4 1.1-4 2.9 0 4 8.5 1.9 8.5 6.2 0 1.8-1.7 3-4.5 3-2.3 0-4-.9-4.7-2.3"/></svg></span>
-            <h3>Honest prices</h3>
-            <p>No surprise fees at checkout. The total is shown before you confirm.</p>
+            <h3>Clear totals</h3>
+            <p>The selected room rate and full stay total are shown before you save a booking.</p>
           </article>
           <article class="value-card">
             <span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>
-            <h3>Real reviews</h3>
-            <p>Only guests with a completed stay can rate a hotel, so scores mean something.</p>
+            <h3>Review each stay</h3>
+            <p>Hotel pages bring ratings, sample guest feedback, photos and amenities together.</p>
           </article>
           <article class="value-card">
             <span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <h3>Safe booking</h3>
-            <p>Your details are used for the reservation only and never sold.</p>
+            <h3>Saved bookings</h3>
+            <p>Demo reservations are saved in this browser and appear in your account.</p>
           </article>
           <article class="value-card">
             <span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2-5 2"/></svg></span>
-            <h3>Help when you need it</h3>
-            <p>A real person answers every day from 9:00 to 21:00, before and during your trip.</p>
+            <h3>Account tools</h3>
+            <p>Review your bookings, cancel within the listed window, and keep favorite hotels together.</p>
           </article>
         </div>
       </div>
@@ -144,7 +131,7 @@
           <li>
             <span class="step-num" aria-hidden="true">3</span>
             <h3>Book</h3>
-            <p>Pick a room, review the total and confirm. Your booking summary appears right away.</p>
+            <p>Pick a room, review the total and save a demo booking to your account.</p>
           </li>
         </ol>
       </div>
@@ -159,11 +146,11 @@
         <div class="faq-list">
           <details open>
             <summary>Can I cancel a booking?</summary>
-            <p>Yes, if the room is marked free cancellation. The cancellation deadline is shown on the room card and in your confirmation.</p>
+            <p>Upcoming demo bookings can be canceled from My bookings until the hotel's cancellation deadline.</p>
           </details>
           <details>
             <summary>When do I pay?</summary>
-            <p>You confirm your booking online and pay at the hotel, unless the room says prepayment is required.</p>
+            <p>This demo does not process payments. It shows the room rate and stay total before saving a booking.</p>
           </details>
           <details>
             <summary>Do I need an account to book?</summary>
@@ -171,7 +158,7 @@
           </details>
           <details>
             <summary>Can I change my dates after booking?</summary>
-            <p>Date changes depend on the room's policy. Contact support and we'll check the options with the hotel.</p>
+            <p>Date edits are not available. Cancel within the allowed window and create a new booking with the correct dates.</p>
           </details>
         </div>
       </div>
@@ -180,7 +167,7 @@
     <section class="about-cta">
       <div class="cta-inner">
         <h2>Ready for your next stay?</h2>
-        <p>Search by city and dates, and see what's available tonight.</p>
+        <p>Browse the sample hotel catalog and choose dates for your next stay.</p>
         <a class="explore-btn" href="index.html#home">Search hotels <span aria-hidden="true">→</span></a>
       </div>
     </section>
@@ -193,11 +180,6 @@
           <span class="logo-mark">✦</span> Hotel<span class="logo-accent">Booking</span>
         </a>
         <p>Compare hotels across Egypt, see honest prices, and book in a few clicks.</p>
-        <ul class="footer-social" aria-label="Social media">
-          <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></a></li>
-          <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg></a></li>
-          <li><a href="#" aria-label="X"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a></li>
-        </ul>
       </div>
 
       <nav class="footer-col" aria-label="Explore">
@@ -233,11 +215,6 @@
 
     <div class="footer-bottom">
       <p>© <span id="current-year"></span> HotelBooking. Team project demo.</p>
-      <ul>
-        <li><a href="#">Privacy</a></li>
-        <li><a href="#">Terms</a></li>
-        <li><a href="#">Cookies</a></li>
-      </ul>
     </div>
   </footer>
 </body>

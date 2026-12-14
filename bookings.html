@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Review your HotelBooking reservations." />
+    <title>My Bookings | HotelBooking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="account-pages.css" />
+    <script src="script.js" defer></script>
+    <script src="bookings.js" defer></script>
+  </head>
+  <body data-theme="light">
+    <header class="navbar">
+      <nav class="nav-container" aria-label="Main navigation">
+        <a class="logo" href="index.html#home" aria-label="HotelBooking home"><span class="logo-mark">✦</span> Hotel<span class="logo-accent">Booking</span></a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="hotels.html">Hotels</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li class="nav-mobile-only"><a href="login.html">Login</a></li>
+          <li class="nav-mobile-only"><a href="register.html">Register</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode"><span id="theme-icon">☾</span><span id="theme-label">Dark</span></button>
+          <a class="login-btn" href="login.html">Login</a>
+          <a class="register-btn" href="register.html">Register</a>
+        </div>
+      </nav>
+    </header>
+    <main class="account-page">
+      <div class="section-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html#home">Home</a><span aria-hidden="true">/</span><span aria-current="page">My bookings</span></nav>
+        <header class="account-page-heading"><span class="section-kicker">YOUR ACCOUNT</span><h1>My bookings</h1><p>Review or cancel your saved demo reservations.</p></header>
+        <div id="bookings-list" class="account-items" aria-live="polite"></div>
+        <div id="bookings-empty" class="account-empty" hidden>
+          <h2>No bookings yet</h2>
+          <p>When you save a booking, its reservation details will appear here.</p>
+          <a class="explore-btn" href="hotels.html">Explore hotels <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand"><a class="logo" href="index.html#home">Hotel<span class="logo-accent">Booking</span></a><p>Find a stay you'll love across Egypt.</p></div>
+        <nav class="footer-col" aria-label="Explore"><h3>Explore</h3><ul><li><a href="index.html#home">Home</a></li><li><a href="hotels.html">Hotels</a></li><li><a href="about.html">About Us</a></li></ul></nav>
+        <nav class="footer-col" aria-label="Account"><h3>Your account</h3><ul><li><a href="favorites.html">Favorites</a></li><li><a href="bookings.html">My bookings</a></li></ul></nav>
+        <div class="footer-col"><h3>Contact</h3><ul class="footer-contact"><li><a href="mailto:hello@hotelbooking.demo">hello@hotelbooking.demo</a></li><li><a href="tel:+20350000000">+20 3 500 0000</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>© <span id="current-year"></span> HotelBooking. Team project demo.</p></div>
+    </footer>
+  </body>
+</html>

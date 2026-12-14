@@ -8,18 +8,6 @@
       content="Browse hotels, compare prices and find your perfect stay."
     />
     <title>Explore Hotels | HotelBooking</title>
-    <script>
-      try {
-        var page = window.location.pathname.split("/").pop();
-        var account = JSON.parse(localStorage.getItem("hotelBookingAccount"));
-        var session = localStorage.getItem("hotelBookingSession");
-        if (page !== "login.html" && page !== "register.html" && (!account || !account.email || !account.password || !session)) {
-          window.location.replace("login.html");
-        }
-      } catch (e) {
-        window.location.replace("login.html");
-      }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,7 +16,9 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="hotels.css" />
-    <script src="hotels.js?v=2" defer></script>
+    <script src="hotel-data.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="hotels.js" defer></script>
   </head>
   <body data-theme="light">
     <header class="navbar">
@@ -126,9 +116,6 @@
                 <label for="city-filter">Destination / City</label>
                 <select id="city-filter">
                   <option value="all">All cities</option>
-                  <option value="Alexandria">Alexandria</option>
-                  <option value="Cairo">Cairo</option>
-                  <option value="Hurghada">Hurghada</option>
                 </select>
               </div>
               <div class="filter-group">
@@ -234,11 +221,6 @@
         <p>
           © <span id="current-year"></span> HotelBooking. Team project demo.
         </p>
-        <ul>
-          <li><a href="#">Privacy</a></li>
-          <li><a href="#">Terms</a></li>
-          <li><a href="#">Cookies</a></li>
-        </ul>
       </div>
     </footer>
   </body>

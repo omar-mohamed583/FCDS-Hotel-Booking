@@ -1,0 +1,26 @@
+.account-page { min-height: 60vh; padding: 30px 24px 90px; background: var(--background-color); }
+.account-page-heading { margin: 28px 0 30px; }
+.account-page-heading h1 { margin: 8px 0; color: var(--text-color); font-size: clamp(34px, 5vw, 48px); }
+.account-page-heading p { color: var(--secondary-text); }
+.account-items { display: grid; gap: 18px; }
+.account-item { display: grid; grid-template-columns: 220px minmax(0, 1fr); overflow: hidden; border: 1px solid var(--border-color); border-radius: 14px; background: var(--card-background); box-shadow: var(--shadow-soft); }
+.account-item > img { width: 100%; height: 100%; min-height: 190px; object-fit: cover; }
+.account-item-content { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 22px; }
+.account-item h2 { margin: 7px 0; color: var(--text-color); font-size: 21px; }
+.account-item p { margin: 6px 0; color: var(--secondary-text); line-height: 1.6; }
+.account-item .hotel-location { color: var(--secondary-text); }
+.booking-reference { color: var(--text-color) !important; font-size: 13px; }
+.booking-status { display: inline-block; padding: 5px 9px; border-radius: 99px; color: #176b47; background: #e7f5ed; font-size: 12px; font-weight: 750; }
+.booking-status.cancelled { color: #8d3838; background: #faeaea; }
+.cancel-booking { margin-top: 12px; padding: 9px 13px; border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-color); background: transparent; font-weight: 700; cursor: pointer; }
+.account-empty { padding: 45px 20px; border: 1px dashed var(--border-color); border-radius: 14px; text-align: center; background: var(--card-background); }
+.account-empty[hidden] { display: none; }
+.account-empty h2 { margin-bottom: 8px; color: var(--text-color); }
+.account-empty p { margin-bottom: 20px; color: var(--secondary-text); }
+.account-hotel-grid { --section-gap: 22px; padding-bottom: 20px; }
+@media (max-width: 650px) {
+  .account-page { padding: 25px 18px 60px; }
+  .account-item { grid-template-columns: 1fr; }
+  .account-item > img { height: 205px; min-height: 0; }
+  .account-item-content { flex-direction: column; padding: 18px; }
+}

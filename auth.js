@@ -1,11 +1,32 @@
-/* Login + Register validation (Member 5). Demo only: no server.
-   One account is kept in localStorage under "hotelBookingAccount" as a single
-   object { name, email, number, password }. Register stores it (and rejects
-   the same email+password again); login compares against it.
-   Wrapped in a function so names don't clash with script.js. */
+/* Client-side demo accounts and form validation. */
 (() => {
-  document.getElementById("current-year").textContent =
-    new Date().getFullYear();
+  const nextTarget = new URLSearchParams(window.location.search).get("next");
+  function getSafeNext() {
+    if (!nextTarget) return "index.html";
+    try {
+      const target = new URL(nextTarget, window.location.href);
+      const destination = target.pathname.split("/").pop();
+      if (target.origin === window.location.origin && !["login.html", "register.html"].includes(destination)) {
+        return target.href;
+      }
+    } catch {
+      // Fall back to the home page for malformed return URLs.
+    }
+    return "index.html";
+  }
+
+  if (window.HotelBooking?.account) {
+    window.location.replace(getSafeNext());
+    return;
+  }
+
+  document.querySelectorAll(".auth-alt a").forEach((link) => {
+    if (nextTarget) {
+      const target = new URL(link.href);
+      target.searchParams.set("next", nextTarget);
+      link.href = target.href;
+    }
+  });
 
   document.querySelectorAll(".show-pass").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -47,7 +68,7 @@
     terms: () =>
       document.getElementById("terms").checked
         ? ""
-        : "You need to accept the terms.",
+        : "Please confirm the browser storage notice.",
   };
 
   const form = document.querySelector(".auth-panel form");
@@ -68,20 +89,25 @@
     input.addEventListener("input", () => {
       message.textContent = "";
       if (input.getAttribute("aria-invalid") === "true") check(input);
+      if (isRegister && input.id === "password" && value("confirm")) check(form.querySelector("#confirm"));
     }),
   );
   inputs.forEach((input) =>
     input.addEventListener("change", () => check(input)),
   );
 
-  // The single stored account (all fields in one object), or null if none/corrupt
+  // Account profiles are stored as an array; the earlier single-account format is migrated on read.
   const ACCOUNT_KEY = "hotelBookingAccount";
+  const ACCOUNTS_KEY = "hotelBookingAccounts";
   const SESSION_KEY = "hotelBookingSession";
-  function getAccount() {
+  function getAccounts() {
     try {
-      return JSON.parse(localStorage.getItem(ACCOUNT_KEY));
+      const accounts = JSON.parse(localStorage.getItem(ACCOUNTS_KEY));
+      if (Array.isArray(accounts)) return accounts.filter((account) => account?.email && account?.password);
+      const legacyAccount = JSON.parse(localStorage.getItem(ACCOUNT_KEY));
+      return legacyAccount?.email && legacyAccount?.password ? [legacyAccount] : [];
     } catch {
-      return null;
+      return [];
     }
   }
   const sameEmail = (a, b) =>
@@ -94,13 +120,22 @@
 
   function saveAccount(account) {
     try {
+      const accounts = getAccounts();
+      if (accounts.some((saved) => sameEmail(saved.email, account.email))) return false;
+      const updated = [...accounts, account];
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(updated));
+      const saved = getAccounts();
+      return saved.some((item) => sameEmail(item.email, account.email) && item.password === account.password);
+    } catch {
+      return false;
+    }
+  }
+
+  function setActiveAccount(account) {
+    try {
       localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account));
-      const saved = getAccount();
-      return Boolean(
-        saved &&
-        sameEmail(saved.email, account.email) &&
-        saved.password === account.password,
-      );
+      const saved = JSON.parse(localStorage.getItem(ACCOUNT_KEY));
+      return sameEmail(saved?.email, account.email) && saved?.password === account.password;
     } catch {
       return false;
     }
@@ -133,7 +168,7 @@
       return;
     }
 
-    const stored = getAccount();
+    const accounts = getAccounts();
 
     if (isRegister) {
       const account = {
@@ -142,13 +177,9 @@
         number: value("phone").trim(),
         password: value("password"),
       };
-      if (
-        stored &&
-        sameEmail(stored.email, account.email) &&
-        stored.password === account.password
-      ) {
+      if (accounts.some((stored) => sameEmail(stored.email, account.email))) {
         showFormError(
-          "An account with these credentials already exists. Please log in.",
+          "An account with this email already exists. Please log in.",
         );
         return;
       }
@@ -160,33 +191,33 @@
       try {
         localStorage.removeItem(SESSION_KEY);
       } catch {
-        // Non-fatal: a stale session only matters if it maCCtches this account
+        // Non-fatal: the new account still needs a login.
       }
 
       message.textContent = "Account created. Redirecting to login...";
-      window.location.replace("login.html");
+      window.location.replace(nextTarget ? `login.html?next=${encodeURIComponent(nextTarget)}` : "login.html");
       return;
     }
 
-    // Login: compare the entered credentials with the stored account
-    if (!stored) {
+    // Login: compare the entered credentials with the stored account profiles.
+    if (!accounts.length) {
       showFormError("No account found. Please create an account first.");
       return;
     }
+    const stored = accounts.find((candidate) => sameEmail(candidate.email, value("email")));
     if (
-      !sameEmail(stored.email, value("email")) ||
-      stored.password !== value("password")
+      !stored || stored.password !== value("password")
     ) {
       showFormError("Incorrect email or password.");
       return;
     }
     // Mark this browser as logged in, verify the write, then redirect to home.
     // (Without a verified session write the guard would bounce back to login.)
-    if (!saveSession(stored.email)) {
+    if (!setActiveAccount(stored) || !saveSession(stored.email)) {
       showFormError(STORAGE_ERROR);
       return;
     }
     message.textContent = "Login successful. Redirecting...";
-    window.location.replace("index.html");
+    window.location.replace(getSafeNext());
   });
 })();

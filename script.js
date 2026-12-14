@@ -1,165 +1,162 @@
-/* =====================================================
-   HOTEL BOOKING — MEMBER 1 JAVASCRIPT
-===================================================== */
-
-// Account guard: no stored account, or not logged in -> go to the login page.
-// (Registering alone is not enough: auth.js sets "hotelBookingSession" on login.)
-// Login/Register pages are exempt, otherwise they would redirect to themselves.
+/* Shared session, navigation, and theme behavior for every page. */
 (() => {
-  const page = window.location.pathname.split("/").pop();
-  if (page === "login.html" || page === "register.html") return;
-  let account = null;
-  let session = null;
+  const ACCOUNT_KEY = "hotelBookingAccount";
+  const SESSION_KEY = "hotelBookingSession";
+  const THEME_KEY = "hotelBookingTheme";
+
+  function readAccount() {
+    try {
+      const account = JSON.parse(localStorage.getItem(ACCOUNT_KEY));
+      const session = localStorage.getItem(SESSION_KEY);
+      return account && account.email && account.password && session === account.email
+        ? account
+        : null;
+    } catch {
+      return null;
+    }
+  }
+
+  const fileName = window.location.pathname.split("/").pop() || "index.html";
+  const isAuthPage = fileName === "login.html" || fileName === "register.html";
+  const account = readAccount();
+
+  if (!isAuthPage && !account) {
+    const next = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    window.location.replace(`login.html?next=${encodeURIComponent(next)}`);
+  }
+
+  window.HotelBooking = window.HotelBooking || {};
+  window.HotelBooking.account = account;
+  const legacyFavoritesKey = "hotelBookingFavorites";
+  window.HotelBooking.favoriteStorageKey = account
+    ? `hotelBookingFavorites:${account.email.trim().toLowerCase()}`
+    : legacyFavoritesKey;
+  window.HotelBooking.storage = {
+    read(key, fallback) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return value === null ? fallback : value;
+      } catch {
+        return fallback;
+      }
+    },
+    write(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch {
+        return false;
+      }
+    },
+  };
+
+  if (account) {
+    try {
+      const scopedKey = window.HotelBooking.favoriteStorageKey;
+      if (localStorage.getItem(scopedKey) === null && localStorage.getItem(legacyFavoritesKey) !== null) {
+        localStorage.setItem(scopedKey, localStorage.getItem(legacyFavoritesKey));
+        localStorage.removeItem(legacyFavoritesKey);
+      }
+    } catch {
+      // Favorites remain available for the current browser session when storage is restricted.
+    }
+  }
+
+  const body = document.body;
+  const themeButton = document.getElementById("theme-toggle");
+  const themeIcon = document.getElementById("theme-icon");
+  const themeLabel = document.getElementById("theme-label");
+  const menuToggle = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+
+  function setTheme(theme) {
+    const isDark = theme === "dark";
+    body.setAttribute("data-theme", isDark ? "dark" : "light");
+    if (themeIcon) themeIcon.textContent = isDark ? "☀" : "☾";
+    if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+    themeButton?.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+  }
+
+  let savedTheme = "light";
   try {
-    account = JSON.parse(localStorage.getItem("hotelBookingAccount"));
-    session = localStorage.getItem("hotelBookingSession");
+    savedTheme = localStorage.getItem(THEME_KEY) || "light";
   } catch {
-    account = null;
-    session = null;
+    // Keep the default theme when storage is unavailable.
   }
-  if (!account || !account.email || !account.password || !session) {
-    window.location.replace("login.html");
+  setTheme(savedTheme);
+
+  themeButton?.addEventListener("click", () => {
+    const nextTheme = body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem(THEME_KEY, nextTheme);
+    } catch {
+      // Theme still changes for the current page when storage is unavailable.
+    }
+  });
+
+  function closeMenu() {
+    navLinks?.classList.remove("open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+    if (menuToggle) menuToggle.textContent = "☰";
   }
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = navLinks?.classList.toggle("open") || false;
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.textContent = isOpen ? "×" : "☰";
+  });
+
+  navLinks?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+
+  if (account) {
+    navLinks?.querySelectorAll(".nav-mobile-only").forEach((item) => item.remove());
+    if (navLinks && !navLinks.querySelector('[data-account-link="favorites"]')) {
+      const favoritesItem = document.createElement("li");
+      favoritesItem.innerHTML = '<a href="favorites.html" data-account-link="favorites">Favorites</a>';
+      navLinks.append(favoritesItem);
+      const bookingsItem = document.createElement("li");
+      bookingsItem.innerHTML = '<a href="bookings.html" data-account-link="bookings">My bookings</a>';
+      navLinks.append(bookingsItem);
+      const logoutItem = document.createElement("li");
+      logoutItem.className = "nav-mobile-only";
+      logoutItem.innerHTML = '<a href="login.html" data-logout>Sign out</a>';
+      navLinks.append(logoutItem);
+    }
+
+    const loginLink = document.querySelector(".nav-actions .login-btn");
+    const registerLink = document.querySelector(".nav-actions .register-btn");
+    if (loginLink) {
+      loginLink.href = "bookings.html";
+      loginLink.textContent = "My bookings";
+      loginLink.setAttribute("aria-label", "View my bookings");
+    }
+    if (registerLink) {
+      registerLink.href = "login.html";
+      registerLink.textContent = "Sign out";
+      registerLink.dataset.logout = "";
+    }
+
+    document.querySelectorAll('footer a[href="login.html"]').forEach((link) => {
+      link.href = "bookings.html";
+      link.textContent = "My bookings";
+    });
+    document.querySelectorAll('footer a[href="register.html"]').forEach((link) => {
+      link.href = "favorites.html";
+      link.textContent = "Favorites";
+    });
+  }
+
+  document.querySelectorAll("[data-logout]").forEach((link) => {
+    link.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(SESSION_KEY);
+      } catch {
+        // The destination is still the login page.
+      }
+    });
+  });
+
+  const year = document.getElementById("current-year");
+  if (year) year.textContent = new Date().getFullYear();
 })();
-
-// Light / Dark theme toggle
-const themeButton = document.getElementById("theme-toggle");
-const themeIcon = document.getElementById("theme-icon");
-const themeLabel = document.getElementById("theme-label");
-
-function setTheme(theme) {
-  document.body.setAttribute("data-theme", theme);
-  const isDark = theme === "dark";
-  themeIcon.textContent = isDark ? "☀" : "☾";
-  themeLabel.textContent = isDark ? "Light" : "Dark";
-  themeButton.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-}
-
-themeButton.addEventListener("click", () => {
-  const currentTheme = document.body.getAttribute("data-theme");
-  setTheme(currentTheme === "dark" ? "light" : "dark");
-});
-
-// Mobile navigation
-const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
-
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.textContent = isOpen ? "×" : "☰";
-});
-
-navLinks.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.textContent = "☰";
-  });
-});
-
-// Search form validation (demo only; not connected to a hotel database)
-const searchForm = document.getElementById("search-form");
-const destinationInput = document.getElementById("destination");
-const checkInInput = document.getElementById("check-in");
-const checkOutInput = document.getElementById("check-out");
-const guestsInput = document.getElementById("guests");
-const formMessage = document.getElementById("form-message");
-
-function getLocalDateString(date = new Date()) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
-const today = getLocalDateString();
-// Pages without the search form (login, register, about, details) have no
-// check-in/check-out inputs: skip instead of crashing the rest of this file.
-if (checkInInput) checkInInput.min = today;
-if (checkOutInput) checkOutInput.min = today;
-
-checkInInput?.addEventListener("change", () => {
-  checkOutInput.min = checkInInput.value || today;
-  if (checkOutInput.value && checkOutInput.value <= checkInInput.value) {
-    checkOutInput.value = "";
-  }
-});
-
-function showError(fieldId, message) {
-  const el = document.getElementById(`${fieldId}-error`);
-  if (el) el.textContent = message;
-}
-
-function clearErrors() {
-  ["destination", "check-in", "check-out", "guests"].forEach((id) => showError(id, ""));
-  formMessage.textContent = "";
-}
-
-searchForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  clearErrors();
-
-  const destination = destinationInput.value.trim();
-  const checkIn = checkInInput.value;
-  const checkOut = checkOutInput.value;
-  const guests = Number(guestsInput.value);
-  let isValid = true;
-
-  if (!destination) {
-    showError("destination", "Please enter a destination.");
-    isValid = false;
-  }
-  if (!checkIn) {
-    showError("check-in", "Please choose your check-in date.");
-    isValid = false;
-  } else if (checkIn < today) {
-    showError("check-in", "Check-in cannot be in the past.");
-    isValid = false;
-  }
-  if (!checkOut) {
-    showError("check-out", "Please choose your check-out date.");
-    isValid = false;
-  } else if (checkIn && checkOut <= checkIn) {
-    showError("check-out", "Check-out must be after check-in.");
-    isValid = false;
-  }
-  if (!Number.isInteger(guests) || guests < 1 || guests > 20) {
-    showError("guests", "Enter between 1 and 20 guests.");
-    isValid = false;
-  }
-
-  if (!isValid) {
-    formMessage.textContent = "Please correct the highlighted fields.";
-    formMessage.style.color = "#d9534f";
-    return;
-  }
-
-  formMessage.style.color = "#25845a";
-  formMessage.textContent =
-    `Demo search ready: ${destination} · ${checkIn} to ${checkOut} · ${guests} guest(s). ` +
-    "Connect this form to Member 6's hotel listing to display results.";
-});
-
-
-// ===== Member 2: Featured Hotels + Destinations =====
-// Save-to-favorites heart (visual toggle)
-document.querySelectorAll(".wish-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const saved = btn.getAttribute("aria-pressed") === "true";
-    btn.setAttribute("aria-pressed", String(!saved));
-    btn.textContent = saved ? "♡" : "♥";
-  });
-});
-
-// Clicking a destination fills the hero search box and jumps up to it
-document.querySelectorAll(".dest-card").forEach((card) => {
-  card.addEventListener("click", () => {
-    destinationInput.value = card.dataset.destination;
-    showError("destination", "");
-    setTimeout(() => destinationInput.focus({ preventScroll: true }), 400);
-  });
-});
-
-// Footer year
-document.getElementById("current-year").textContent = new Date().getFullYear();
