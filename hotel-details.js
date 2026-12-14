@@ -1,5 +1,7 @@
- (async () => {
-  const { loadHotels, escapeHtml: escape, storage } = window.HotelBooking;
+import { escapeHtml } from "./hotel-data.js";
+
+(async () => {
+  const { loadHotels, storage } = window.HotelBooking;
   const params = new URLSearchParams(window.location.search);
   const detailsPage = document.querySelector(".details-page");
   let hotels;
@@ -44,44 +46,44 @@
   document.querySelector(".details-header h1").textContent = hotel.name;
   document.querySelector(".details-header .hotel-location").textContent = `⌖ ${hotel.city}, ${hotel.country}`;
   const headerRating = document.querySelector(".details-header .hotel-rating");
-  headerRating.innerHTML = `<span class="stars" aria-label="${escape(hotel.stars)} star hotel">${stars(hotel.stars)}</span><strong>${escape(hotel.rating)}</strong><span>(${escape(hotel.reviewsCount)} reviews)</span>`;
+  headerRating.innerHTML = `<span class="stars" aria-label="${escapeHtml(hotel.stars)} star hotel">${stars(hotel.stars)}</span><strong>${escapeHtml(hotel.rating)}</strong><span>(${escapeHtml(hotel.reviewsCount)} reviews)</span>`;
   document.querySelector(".header-price strong").textContent = `$${hotel.price}`;
 
   document.querySelector(".gallery").innerHTML = hotel.gallery.map((photo, index) => `
     <figure class="gallery-item ${index === 0 ? "gallery-main" : ""}">
-      <img src="${escape(photo.src)}" width="384" height="240" alt="${escape(photo.alt)}" ${index ? 'loading="lazy"' : ""}>
+      <img src="${escapeHtml(photo.src)}" width="384" height="240" alt="${escapeHtml(photo.alt)}" ${index ? 'loading="lazy"' : ""}>
     </figure>`).join("");
 
   const description = document.querySelector("#about-hotel > p");
   description.textContent = hotel.description;
   const facts = document.querySelector("#about-hotel .hotel-facts");
-  facts.innerHTML = (hotel.facts || []).map((fact) => `<span>${escape(fact)}</span>`).join("");
+  facts.innerHTML = (hotel.facts || []).map((fact) => `<span>${escapeHtml(fact)}</span>`).join("");
   document.querySelector("#amenities .amenities-list").innerHTML = (hotel.facilities || hotel.amenities || [])
-    .map((amenity) => `<li><span class="amenity-icon" aria-hidden="true">✓</span>${escape(amenity)}</li>`).join("");
+    .map((amenity) => `<li><span class="amenity-icon" aria-hidden="true">✓</span>${escapeHtml(amenity)}</li>`).join("");
 
   document.querySelector("#rooms .room-list").innerHTML = rooms.map((room) => `
     <article class="room-card">
       <div class="room-info">
-        <h3>${escape(room.name)}</h3>
-        <p>${escape(room.description)} · up to ${escape(room.capacity)} guests</p>
-        <p class="room-includes">Includes: ${escape(room.includes)}</p>
+        <h3>${escapeHtml(room.name)}</h3>
+        <p>${escapeHtml(room.description)} · up to ${escapeHtml(room.capacity)} guests</p>
+        <p class="room-includes">Includes: ${escapeHtml(room.includes)}</p>
       </div>
-      <div class="room-price"><strong>$${escape(room.price)}</strong> <span>/ night</span></div>
+      <div class="room-price"><strong>$${escapeHtml(room.price)}</strong> <span>/ night</span></div>
     </article>`).join("");
 
   const reviewList = hotel.guestReviews || [];
-  document.querySelector(".reviews-summary").innerHTML = `<span class="stars">★</span> <strong>${escape(hotel.rating)}</strong> out of 5 from ${escape(hotel.reviewsCount)} guests`;
+  document.querySelector(".reviews-summary").innerHTML = `<span class="stars">★</span> <strong>${escapeHtml(hotel.rating)}</strong> out of 5 from ${escapeHtml(hotel.reviewsCount)} guests`;
   document.querySelector(".review-list").innerHTML = reviewList.map((review) => `
     <article class="review-card">
       <div class="review-head">
-        <span class="avatar" aria-hidden="true">${escape(review.name.slice(0, 1).toUpperCase())}</span>
-        <div><h3>${escape(review.name)}</h3><span class="stars" aria-label="${escape(review.rating)} out of 5">${stars(review.rating)}</span></div>
+        <span class="avatar" aria-hidden="true">${escapeHtml(review.name.slice(0, 1).toUpperCase())}</span>
+        <div><h3>${escapeHtml(review.name)}</h3><span class="stars" aria-label="${escapeHtml(review.rating)} out of 5">${stars(review.rating)}</span></div>
       </div>
-      <p>${escape(review.text)}</p>
+      <p>${escapeHtml(review.text)}</p>
     </article>`).join("");
 
   roomSelect.innerHTML = rooms.map((room, index) =>
-    `<option value="${index}">${escape(room.name)} · $${escape(room.price)}</option>`).join("");
+    `<option value="${index}">${escapeHtml(room.name)} · $${escapeHtml(room.price)}</option>`).join("");
 
   const dateValue = (date) => {
     const year = date.getFullYear();
@@ -210,7 +212,7 @@
       return;
     }
     submitButton.disabled = true;
-    bookingMessage.innerHTML = `Demo booking saved in this browser. Reference: <strong>${escape(booking.reference)}</strong>. <a href="bookings.html">View your bookings</a>.`;
+    bookingMessage.innerHTML = `Demo booking saved in this browser. Reference: <strong>${escapeHtml(booking.reference)}</strong>. <a href="bookings.html">View your bookings</a>.`;
   });
 
   updateSummary();

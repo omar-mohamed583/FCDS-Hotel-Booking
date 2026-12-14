@@ -1,5 +1,7 @@
+import { escapeHtml } from "./hotel-data.js";
+
 (() => {
-  const { storage, account, escapeHtml: escape } = window.HotelBooking;
+  const { storage, account } = window.HotelBooking;
   const list = document.getElementById("bookings-list");
   const empty = document.getElementById("bookings-empty");
   const now = new Date();
@@ -8,7 +10,7 @@
   function displayDate(value) {
     if (!value) return "—";
     const date = new Date(`${value}T00:00:00`);
-    return Number.isNaN(date.getTime()) ? escape(value) : new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(date);
+    return Number.isNaN(date.getTime()) ? escapeHtml(value) : new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(date);
   }
 
   function displayDeadline(value) {
@@ -33,21 +35,21 @@
       const cancellationClosed = !cancelled && !canCancel && booking.checkIn > today;
       return `
         <article class="account-item">
-          <img src="${escape(booking.image)}" alt="${escape(booking.hotelName)}" loading="lazy">
+          <img src="${escapeHtml(booking.image)}" alt="${escapeHtml(booking.hotelName)}" loading="lazy">
           <div class="account-item-content">
             <div>
-              <span class="hotel-location">⌖ ${escape(booking.city)}, Egypt</span>
-              <h2><a href="hotel-details.html?id=${encodeURIComponent(booking.hotelId)}">${escape(booking.hotelName)}</a></h2>
-              <p>${escape(booking.roomName)} · ${escape(booking.guests)} guests</p>
-              <p>${displayDate(booking.checkIn)} – ${displayDate(booking.checkOut)} · ${escape(booking.nights)} night(s)</p>
+              <span class="hotel-location">⌖ ${escapeHtml(booking.city)}, Egypt</span>
+              <h2><a href="hotel-details.html?id=${encodeURIComponent(booking.hotelId)}">${escapeHtml(booking.hotelName)}</a></h2>
+              <p>${escapeHtml(booking.roomName)} · ${escapeHtml(booking.guests)} guests</p>
+              <p>${displayDate(booking.checkIn)} – ${displayDate(booking.checkOut)} · ${escapeHtml(booking.nights)} night(s)</p>
               <p>Cancel by: ${displayDeadline(booking.cancellationDeadline)}</p>
-              <p class="booking-reference">Reference: <strong>${escape(booking.reference)}</strong></p>
+              <p class="booking-reference">Reference: <strong>${escapeHtml(booking.reference)}</strong></p>
             </div>
             <div>
               <span class="booking-status ${cancelled ? "cancelled" : ""}">${cancelled ? "Cancelled" : "Saved"}</span>
-              <p><strong>$${escape(booking.total)}</strong> total</p>
+              <p><strong>$${escapeHtml(booking.total)}</strong> total</p>
               ${cancellationClosed ? '<p>Cancellation period has ended.</p>' : ""}
-              ${canCancel ? `<button class="cancel-booking" type="button" data-cancel-booking="${escape(booking.reference)}">Cancel booking</button>` : ""}
+              ${canCancel ? `<button class="cancel-booking" type="button" data-cancel-booking="${escapeHtml(booking.reference)}">Cancel booking</button>` : ""}
             </div>
           </div>
         </article>`;

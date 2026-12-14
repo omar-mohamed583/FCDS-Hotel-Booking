@@ -1,4 +1,6 @@
- (async () => {
+import { escapeHtml } from "./hotel-data.js";
+
+(async () => {
   const { renderHotelCard, storage, loadHotels } = window.HotelBooking;
   const featuredGrid = document.querySelector("#hotels .hotel-grid");
   const destinationGrid = document.querySelector(".dest-grid");
@@ -18,7 +20,6 @@
     return;
   }
 
-  const escape = window.HotelBooking.escapeHtml;
   const today = new Date();
   const toDateInput = (date) => {
     const year = date.getFullYear();
@@ -71,8 +72,8 @@
     const image = destinationImages[city] || hotels.find((hotel) => hotel.city === city)?.image;
     return `
       <a class="dest-card" href="hotels.html?destination=${encodeURIComponent(city)}">
-        <img src="${escape(image)}" width="282" height="360" alt="${escape(city)}" loading="lazy">
-        <div class="dest-overlay"><h3>${escape(city)}</h3><span>${count} ${count === 1 ? "hotel" : "hotels"}</span></div>
+        <img src="${escapeHtml(image)}" width="282" height="360" alt="${escapeHtml(city)}" loading="lazy">
+        <div class="dest-overlay"><h3>${escapeHtml(city)}</h3><span>${count} ${count === 1 ? "hotel" : "hotels"}</span></div>
       </a>`;
   }).join("");
 
